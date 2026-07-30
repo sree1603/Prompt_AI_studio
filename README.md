@@ -13,8 +13,40 @@ PromptAI Studio is a small framework for analyzing and optimizing user prompts f
 
 ## Architecture Overview
 
-- The orchestrator runs a linear workflow that passes an execution context through several specialized components.
-- Components are organized as agents and tasks. The crew module builds and executes these pieces using the `crewai` helper.
+PromptAI Studio uses a pipeline architecture where a central orchestrator (CrewOrchestrator) builds an ExecutionContext and passes it through a sequence of specialized components. The system is intentionally modular so LLM providers, task implementations, and reporting strategies can be swapped without changing the high-level workflow.
+
+High-level flow (logical):
+
+User Prompt → Context Manager → Classifier → Risk Analyzer → Prompt Analyzer → Optimizer → Validator → Reporter → History Manager / Report Generator
+
+Key concepts:
+
+- ExecutionContext: a single data object that carries the original prompt, intermediate summaries, risk findings, the optimized prompt, validation results, and metadata.
+- Agents and Tasks: Agents encapsulate the LLM or agent implementation; Tasks describe the work to perform and the expected JSON structure. Factories create agents/tasks so implementations are pluggable.
+- Crew AI (crewai): a lightweight runtime used to run one or more agents with their tasks. Crew handles execution, logging, and optional caching so orchestrator code remains simple.
+
+Crew AI — highlighted
+
+- Purpose: decouple "what to do" (Task) from "who does it" (Agent) and provide a small, consistent runtime for executing agent tasks.
+- Main features: serial or parallel execution modes, verbose logging, optional caching, and standardized JSON outputs from agents.
+- How core/crew.py uses it: CrewOrchestrator._execute constructs a Crew with a single agent and a single task and calls kickoff(); the returned result is parsed and applied to the ExecutionContext.
+- Benefits: easier testing, ability to hot-swap LLM providers or agent strategies, and consistent error handling across pipeline steps.
+
+Example (simplified) code flow in orchestrator:
+
+1. context = context_manager.create_context(user_prompt)
+2. agent = agent_factory.classifier(); task = task_factory.classifier(agent, context)
+3. result = Crew(agents=[agent], tasks=[task], verbose=True, cache=False).kickoff()
+4. parse JSON result and update context
+5. repeat steps 2–4 for risk, analyzer, optimizer, validator, reporter
+6. history_manager.save(context); final_report = report_generator.generate(context, report_json)
+
+Operational notes:
+
+- Each agent is expected to return JSON that the orchestrator parses; malformed JSON raises a RuntimeError to avoid silent failures.
+- ContextManager centralizes the state and provides helper methods to update prompt_type, risk_level, summaries, and the optimized prompt.
+- To support another LLM or execution strategy, implement a new Agent and register it in AgentFactory; no changes required in CrewOrchestrator itself.
+
 
 ## Repository Structure
 
