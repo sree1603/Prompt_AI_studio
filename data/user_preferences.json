@@ -1,0 +1,11 @@
+{
+    "preferred_language": "Python",
+    "preferred_tone": "Professional",
+    "preferred_output": "Markdown",
+    "preferred_audience": "Developer",
+    "preferred_response_length": "Medium",
+    "detail_level": "Detailed",
+    "framework": "ReAct",
+    "coding_style": "PEP8",
+    "include_examples": true
+}

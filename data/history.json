@@ -1,0 +1,134 @@
+[
+    {
+        "timestamp": "2026-07-13 12:34:44",
+        "original_prompt": "Improve my resume",
+        "optimized_prompt": "Design a professional resume improvement program, utilizing Python, that takes an existing resume as input, analyzes its content, provides suggestions for enhancement, includes examples of effective resume writing, and generates a rewritten version with improved formatting, clarity, and relevance to the target audience of developers, while ensuring the output is concise, well-structured, and easy to understand.",
+        "prompt_type": "Creative Writing",
+        "confidence": 80,
+        "risk_level": "High",
+        "risk_summary": "Ambiguity\nMissing Context\nMissing Constraints\nMissing Output Format\nSafety Concerns",
+        "analysis_summary": "The prompt lacks clarity, context, and constraints, making it difficult to provide a high-quality AI response.",
+        "validation_summary": "The optimized prompt demonstrates substantial improvement over the original, offering enhanced clarity, well-defined context, and explicit constraints. It effectively specifies the expected output, including the utilization of Python, analysis, suggestions, and generation of a rewritten resume. The optimized prompt is significantly more suitable for modern LLMs, aiming for a concise, well-structured, and easily understandable output."
+    },
+    {
+        "timestamp": "2026-07-13 12:39:22",
+        "original_prompt": "Generate automation test cases for an AI-powered customer support chatbot used by a banking application",
+        "optimized_prompt": "Generate a comprehensive set of automation test cases for an AI-powered customer support chatbot used by a banking application, ensuring the test cases cover various user scenarios, edge cases, and error handling, and provide the test cases in a Python-based framework, including example inputs and expected outputs, while maintaining a professional tone and adhering to standard professional guidelines for developers, with a focus on readability and a medium level of complexity, and including at least two example test cases to demonstrate the chatbot's functionality.",
+        "prompt_type": "Code Generation",
+        "confidence": 95,
+        "risk_level": "Medium",
+        "risk_summary": "Ambiguity in test case generation\nMissing context about the banking application\nMissing constraints on test case complexity\nMissing output format for test cases\nPotential safety concerns with sensitive banking data",
+        "analysis_summary": "The prompt is generally clear but lacks sufficient context and constraints for optimal AI response generation.",
+        "validation_summary": "The optimized prompt demonstrates substantial improvement in clarity, context, and specificity, providing clear guidelines for the expected output and adhering to professional standards, making it highly suitable for generating comprehensive automation test cases for the AI-powered customer support chatbot."
+    },
+    {
+        "timestamp": "2026-07-13 20:09:55",
+        "original_prompt": "Acting as a Career Advisor, my objective is to enhance my resume to increase the likelihood of landing an interview for an Android Developer   \n position at a top tech firm. Given the context that I have 5 years of experience in Android app development, proficiency in Java and Kotlin,    \n  and a strong understanding of Android Studio, I need the resume to be tailored to highlight these strengths while showcasing my achievements    \n  in improving app performance and user experience. The constraints for this task are that the improved resume should be no more than 2 pages     \n  long, in a standard font (such as Arial or Calibri), and should include relevant keywords from the Android development field. The output        \n  format should be a rewritten resume in a Word document (.docx) format, with clear headings, bullet points, and concise descriptions of my job   \n  responsibilities and accomplishments. The tone should be professional and engaging, emphasizing my passion for Android development and my       \n  ability to work collaboratively in a team environment. The success criteria for this task will be a resume that effectively communicates my     \n  skills, experience, and achievements as an Android Developer, and that is free of grammatical errors and formatting issues. Please provide the  \n  improved resume, ensuring that it is tailored to the specific needs of hiring managers at tech firms and adheres to the latest best practices   \n  in resume writing for the tech industry",
+        "optimized_prompt": "Acting as a Career Advisor, create a tailored resume for an Android Developer position at a top tech firm, highlighting 5 years of experience in Android app development, proficiency in Java and Kotlin, and a strong understanding of Android Studio. The resume should be no more than 2 pages long, in a standard font, and include relevant keywords from the Android development field. The output should be a rewritten resume in a Word document (.docx) format, with clear headings, bullet points, and concise descriptions of job responsibilities and accomplishments. The tone should be professional and engaging, emphasizing passion for Android development and ability to work collaboratively in a team environment. Ensure the resume effectively communicates skills, experience, and achievements as an Android Developer, is free of grammatical errors and formatting issues, and adheres to the latest best practices in resume writing for the tech industry.",
+        "prompt_type": "Creative Writing",
+        "confidence": 95,
+        "risk_level": "Low",
+        "risk_summary": "Ambiguity in success criteria\nPotential for overly lengthy descriptions",
+        "analysis_summary": "The prompt is well-structured and clear, with a well-defined objective and specific requirements, but may benefit from more precise success criteria and concise descriptions.",
+        "validation_summary": "The optimized prompt is significantly clearer, more concise, and better structured, making it easier to understand and follow, while effectively preserving the original intent and requirements."
+    },
+    {
+        "timestamp": "2026-07-15 12:30:39",
+        "original_prompt": "write a python code",
+        "optimized_prompt": "Develop a well-documented Python script using the ReAct framework that generates a Python code, following professional tone and medium length, including examples, and adhering to PEP 8 coding standards, to create a simple Python program.",
+        "prompt_type": "Code Generation",
+        "confidence": 97,
+        "risk_level": "High",
+        "risk_summary": "Ambiguity\nMissing Context\nMissing Constraints\nMissing Output Format",
+        "analysis_summary": "The prompt lacks essential details for a clear understanding and effective response.",
+        "validation_summary": "The optimized prompt demonstrates significant improvement in clarity, context, and specificity, providing clear constraints and expectations for the output, making it highly suitable for generating a well-structured Python code."
+    },
+    {
+        "timestamp": "2026-07-20 16:22:33",
+        "original_prompt": "tomorrow i have interview how should i handle stress?",
+        "optimized_prompt": "Develop a comprehensive strategy for managing interview-related stress, including a step-by-step guide on how to prepare, techniques for remaining calm during the interview, and methods for handling common stress triggers, all explained in a professional tone suitable for a developer audience, with examples and a medium length response.",
+        "prompt_type": "Question Answering",
+        "confidence": 90,
+        "risk_level": "Medium",
+        "risk_summary": "Ambiguity\nMissing Context\nMissing Constraints\nMissing Output Format",
+        "analysis_summary": "The prompt is somewhat clear but lacks sufficient detail for high-quality AI responses.",
+        "validation_summary": "The optimized prompt demonstrates significant improvement in clarity, context, and specificity, providing a clear guide for managing interview-related stress with a professional tone and relevant examples, making it highly suitable for modern LLMs."
+    },
+    {
+        "timestamp": "2026-07-20 16:22:52",
+        "original_prompt": "tomorrow i have interview how should i handle stress?",
+        "optimized_prompt": "Develop a comprehensive strategy for managing interview-related stress, including a step-by-step guide on how to prepare, techniques for remaining calm during the interview, and methods for handling common stress triggers, all explained in a professional tone suitable for a developer audience, with examples and a medium length response.",
+        "prompt_type": "Question Answering",
+        "confidence": 90,
+        "risk_level": "Medium",
+        "risk_summary": "Ambiguity\nMissing Context\nMissing Constraints\nMissing Output Format",
+        "analysis_summary": "The prompt is somewhat clear but lacks sufficient detail for high-quality AI responses.",
+        "validation_summary": "The optimized prompt demonstrates substantial improvement in clarity, context, and specificity, providing a clear guide for managing interview stress, and is well-suited for a professional audience, including a clear structure and relevant details for effective stress management."
+    },
+    {
+        "timestamp": "2026-07-20 16:23:03",
+        "original_prompt": "tomorrow i have interview how should i handle stress?",
+        "optimized_prompt": "Develop a comprehensive strategy for managing interview-related stress, including a step-by-step guide on how to prepare, techniques for remaining calm during the interview, and methods for handling common stress triggers, all explained in a professional tone suitable for a developer audience, with examples and a medium length response.",
+        "prompt_type": "Question Answering",
+        "confidence": 90,
+        "risk_level": "Medium",
+        "risk_summary": "Ambiguity\nMissing Context\nMissing Constraints\nMissing Output Format",
+        "analysis_summary": "The prompt is somewhat clear but lacks sufficient detail for high-quality AI responses.",
+        "validation_summary": "The optimized prompt demonstrates substantial improvement in clarity, context, and specificity, providing a clear guide for managing interview-related stress, and is well-suited for a professional audience with a medium-length response expectation."
+    },
+    {
+        "timestamp": "2026-07-24 15:34:00",
+        "original_prompt": "write a python code",
+        "optimized_prompt": "# Objective\nWrite a Python code using the ReAct framework to accomplish a specific task, while following professional tone and medium length guidelines.\n## Context\nThe code should be designed for a developer audience and should be well-structured and readable.\n## Requirements\n* The code should be written in Python\n* The code should utilize the ReAct framework\n* The code should follow professional tone and guidelines\n## Constraints\n* The code should be of medium length\n* The code should be well-documented and readable\n## Output Format\nThe output should be a fully executable Python code snippet.\n## Success Criteria\nThe code should successfully compile and run without errors, and should meet all the requirements and constraints specified.\n## Examples\n### Example 1: Basic ReAct Application\n```python\nimport react\n\n# Create a basic ReAct application\napp = react.App()\n\n# Run the application\napp.run()\n```\n### Example 2: ReAct Application with Components\n```python\nimport react\nfrom react import Component\n\nclass MyApp(Component):\n    def render(self):\n        return 'Hello World'\n\n# Create a ReAct application with components\napp = react.App()\napp.component(MyApp)\n\n# Run the application\napp.run()\n```",
+        "prompt_type": "Code Generation",
+        "confidence": 100,
+        "risk_level": "High",
+        "risk_summary": "Ambiguity\nMissing Context\nMissing Constraints\nMissing Output Format\nUnclear Requirements",
+        "analysis_summary": "The prompt lacks clarity, context, constraints, specificity, and a clear expected output, making it difficult for consistently high-quality AI responses.",
+        "validation_summary": "The optimized prompt is significantly clearer, contains explicit constraints, specifies the expected output, and is much more suitable for modern LLMs, demonstrating a substantial improvement over the original prompt."
+    },
+    {
+        "timestamp": "2026-07-24 15:37:23",
+        "original_prompt": "write a python code",
+        "optimized_prompt": "# Objective\nWrite a Python code using the ReAct framework to accomplish a specific task, while following professional tone and medium length guidelines.\n## Context\nThe code should be designed for a developer audience and include examples if preferred.\n## Requirements\n* The code must be written in Python\n* The code must utilize the ReAct framework\n* The code must follow professional tone guidelines\n* The code must be of medium length\n## Constraints\n* The code must be compatible with the latest version of Python\n* The code must adhere to standard professional coding practices\n## Output Format\nThe output should be a fully executable Python code snippet\n## Success Criteria\nThe code should successfully compile and run without errors, while meeting all requirements and constraints\n## Examples\nIf examples are preferred, they should be included as part of the code snippet to demonstrate its usage",
+        "prompt_type": "Code Generation",
+        "confidence": 97,
+        "risk_level": "High",
+        "risk_summary": "Ambiguity\nMissing Context\nMissing Constraints\nMissing Output Format\nUnclear Requirements",
+        "analysis_summary": "The prompt lacks clarity, context, constraints, specificity, and a clear expected output, making it difficult for consistently high-quality AI responses.",
+        "validation_summary": "The optimized prompt demonstrates substantial improvement in clarity, context, and specificity, providing clear requirements, constraints, and expected output, making it highly suitable for modern LLMs."
+    },
+    {
+        "timestamp": "2026-07-24 15:52:43",
+        "original_prompt": "write a python code",
+        "optimized_prompt": "Develop a well-documented Python program using the ReAct framework that generates a simple 'Hello World' application, includes example usage, adheres to professional tone, and is targeted at a developer audience, with a medium length and follows PEP 8 coding standards.",
+        "prompt_type": "Code Generation",
+        "confidence": 100,
+        "risk_level": "High",
+        "risk_summary": "Ambiguity\nMissing Context\nMissing Constraints\nMissing Output Format\nLack of Specificity",
+        "analysis_summary": "The prompt lacks essential details for a high-quality AI response, including context, constraints, specificity, and expected output format.",
+        "validation_summary": "The optimized prompt demonstrates substantial improvement in clarity, context, and specificity, providing clear constraints and a well-defined expected output, making it highly suitable for modern LLMs."
+    },
+    {
+        "timestamp": "2026-07-28 15:30:33",
+        "original_prompt": "I need an application for managing employees.",
+        "optimized_prompt": "Design a comprehensive employee management application using Python and the ReAct framework, incorporating a user-friendly interface, data validation, and security measures to protect sensitive employee information, with a medium-level complexity, including examples, and following professional tone and PEP 8 coding standards, to manage employee data, track performance, and generate reports, while ensuring data protection and user authentication.",
+        "prompt_type": "Code Generation",
+        "confidence": 95,
+        "risk_level": "Medium",
+        "risk_summary": "Ambiguity in application requirements\nMissing Context about the type of employee management\nMissing Constraints on the application's functionality\nMissing Output Format for the application's user interface\nSafety Concerns regarding data protection and user authentication",
+        "analysis_summary": "The prompt lacks sufficient detail and context, making it challenging to provide a high-quality response.",
+        "validation_summary": "The optimized prompt demonstrates substantial improvement over the original, showcasing enhanced clarity, well-defined context, and explicit constraints, making it highly suitable for generating a comprehensive employee management application."
+    },
+    {
+        "timestamp": "2026-07-28 15:35:05",
+        "original_prompt": "I need an application for managing employees.",
+        "optimized_prompt": "Design a comprehensive Python application using the ReAct framework for managing employees, including features for adding, removing, and updating employee records, calculating salaries, and generating reports, with a professional tone, medium length, and including examples, while following PEP 8 coding standards and providing meaningful comments to explain the implementation.",
+        "prompt_type": "Code Generation",
+        "confidence": 95,
+        "risk_level": "Medium",
+        "risk_summary": "Ambiguity\nMissing Context\nMissing Constraints\nMissing Output Format",
+        "analysis_summary": "The prompt is somewhat understandable but lacks sufficient detail for consistently high-quality AI responses.",
+        "validation_summary": "The optimized prompt demonstrates substantial improvement over the original, offering enhanced clarity, detailed context, well-defined constraints, and clear specificity about the expected output, making it highly suitable for advanced language models."
+    }
+]

@@ -1,0 +1,7 @@
+crewai
+python-dotenv
+streamlit
+google-generativeai
+litellm
+pandas
+groq
