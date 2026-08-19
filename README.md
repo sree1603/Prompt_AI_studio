@@ -74,7 +74,7 @@ Prerequisites:
 Steps:
 
 1. Clone the repo (or use the provided repo):
-   git clone https://github.com/LeelaParvathiBanda/promptai-studio.git
+   git clone https://github.com/sree1603/Prompt_AI_studio.git
 
 2. Create and activate a virtual environment:
    python -m venv .venv
@@ -126,7 +126,7 @@ This project does not include a license file in the repository by default. To ma
 
 ## Contact
 
-Owner: LeelaParvathiBanda (GitHub)
+Owner: SriVarshita Sunkara (GitHub)
 
 ---
 
