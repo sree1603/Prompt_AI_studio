@@ -17,6 +17,10 @@ A user can enter a prompt and run it through the analysis workflow. Each stage h
 - **Validation:** Checks the optimized prompt against the expected requirements.
 - **History and Reports:** Keeps track of previous analyses and presents the results in a structured format.
 
+## Live Demo
+
+[Try PromptAI Studio](https://multiagent-prompt-optimiser.streamlit.app/)
+
 ## How it works
 
 The application follows a sequential multi-agent workflow. Each agent handles one task, and the output from one stage is made available to the next stage.
