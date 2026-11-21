@@ -1,133 +1,189 @@
 # PromptAI Studio
 
-PromptAI Studio is a small framework for analyzing and optimizing user prompts for large language models. It implements a full prompt workflow: classification, risk analysis, prompt analysis, optimization, validation, and reporting.
+PromptAI Studio is a project I built to explore how multiple AI agents can work together to improve the quality of prompts given to Large Language Models (LLMs).
 
-## Key Features
+Instead of directly sending a user prompt to an LLM, the application takes it through a series of steps. It first understands the type of prompt, checks for possible risks, analyzes how clearly the prompt is written, and then generates an improved version. The optimized prompt is also validated before the final results are presented.
 
-- Prompt classification (determine prompt type & confidence)
-- Risk analysis (identify potential safety/privacy issues)
-- Prompt analysis & optimization (suggest improvements)
-- Validation (check output quality and constraints)
-- History and report generation
-- Modular agent + task factories so components are replaceable
+The project uses **CrewAI** to manage the different agents and **Streamlit** for the user interface.
 
-## Architecture Overview
+## What does it do?
 
-PromptAI Studio uses a pipeline architecture where a central orchestrator (CrewOrchestrator) builds an ExecutionContext and passes it through a sequence of specialized components. The system is intentionally modular so LLM providers, task implementations, and reporting strategies can be swapped without changing the high-level workflow.
+A user can enter a prompt and run it through the analysis workflow. Each stage handles a specific part of the process.
 
-High-level flow (logical):
+- **Prompt Classification:** Identifies the type of prompt and its category.
+- **Risk Analysis:** Checks the prompt for potential safety and privacy concerns.
+- **Prompt Analysis:** Examines the prompt to identify unclear instructions, missing context, and areas that could be improved.
+- **Prompt Optimization:** Generates an improved version of the original prompt.
+- **Validation:** Checks the optimized prompt against the expected requirements.
+- **History and Reports:** Keeps track of previous analyses and presents the results in a structured format.
 
-User Prompt → Context Manager → Classifier → Risk Analyzer → Prompt Analyzer → Optimizer → Validator → Reporter → History Manager / Report Generator
+## How it works
 
-Key concepts:
+The application follows a sequential multi-agent workflow. Each agent handles one task, and the output from one stage is made available to the next stage.
 
-- ExecutionContext: a single data object that carries the original prompt, intermediate summaries, risk findings, the optimized prompt, validation results, and metadata.
-- Agents and Tasks: Agents encapsulate the LLM or agent implementation; Tasks describe the work to perform and the expected JSON structure. Factories create agents/tasks so implementations are pluggable.
-- Crew AI (crewai): a lightweight runtime used to run one or more agents with their tasks. Crew handles execution, logging, and optional caching so orchestrator code remains simple.
+The overall workflow looks like this:
 
-Crew AI — highlighted
+```text
+          User Input
+              |
+              v
+       Context Manager
+              |
+              v
+      Prompt Classifier
+              |
+              v
+        Risk Analyzer
+              |
+              v
+       Prompt Analyzer
+              |
+              v
+          Optimizer
+              |
+              v
+          Validator
+              |
+              v
+           Reporter
+              |
+              v
+       Final Results
+              |
+              v
+       History Manager
+```
 
-- Purpose: decouple "what to do" (Task) from "who does it" (Agent) and provide a small, consistent runtime for executing agent tasks.
-- Main features: serial or parallel execution modes, verbose logging, optional caching, and standardized JSON outputs from agents.
-- How core/crew.py uses it: CrewOrchestrator._execute constructs a Crew with a single agent and a single task and calls kickoff(); the returned result is parsed and applied to the ExecutionContext.
-- Benefits: easier testing, ability to hot-swap LLM providers or agent strategies, and consistent error handling across pipeline steps.
+A central `CrewOrchestrator` manages this process. It creates an execution context for each prompt and coordinates the agents and their corresponding tasks.
 
-Example (simplified) code flow in orchestrator:
+The execution context stores the original prompt along with the information collected at each stage. This allows the different agents to work with the same prompt data without having to manage the entire workflow independently.
 
-1. context = context_manager.create_context(user_prompt)
-2. agent = agent_factory.classifier(); task = task_factory.classifier(agent, context)
-3. result = Crew(agents=[agent], tasks=[task], verbose=True, cache=False).kickoff()
-4. parse JSON result and update context
-5. repeat steps 2–4 for risk, analyzer, optimizer, validator, reporter
-6. history_manager.save(context); final_report = report_generator.generate(context, report_json)
+CrewAI is used to execute the agents and their tasks, while separate factories handle their creation. This keeps the individual workflow components organized and makes it easier to modify them independently.
 
-Operational notes:
+## Tech Stack
 
-- Each agent is expected to return JSON that the orchestrator parses; malformed JSON raises a RuntimeError to avoid silent failures.
-- ContextManager centralizes the state and provides helper methods to update prompt_type, risk_level, summaries, and the optimized prompt.
-- To support another LLM or execution strategy, implement a new Agent and register it in AgentFactory; no changes required in CrewOrchestrator itself.
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| CrewAI | Multi-agent orchestration |
+| Streamlit | User interface |
+| Google Generative AI | LLM integration |
+| Groq | LLM integration |
+| LiteLLM | LLM provider integration |
+| Pandas | Data handling |
+| Python-dotenv | Environment configuration |
 
+## Project Structure
 
-## Repository Structure
+```text
+Prompt_AI_studio/
+│
+├── app.py
+├── config.py
+├── llm.py
+├── requirements.txt
+├── pyproject.toml
+│
+├── core/
+│   ├── crew.py
+│   ├── agents.py
+│   └── tasks.py
+│
+├── context_engine/
+│   ├── context_manager.py
+│   └── ...
+│
+├── models/
+├── memory/
+├── prompts/
+├── reports/
+├── ui/
+└── data/
+```
 
-- `app.py` - CLI / entrypoint for simple runs
-- `config.py` - Configuration and constants
-- `llm.py` - LLM integration wrappers
-- `core/` - Core workflow implementation
-  - `crew.py` - CrewOrchestrator: runs the full prompt workflow
-  - `agents.py` - Factory for creating specialized agents
-  - `tasks.py` - Factory for creating tasks to run with agents
-- `context_engine/` - Context management & prompt builders
-- `models/` - Data models (ExecutionContext, preferences, etc.)
-- `memory/` - Local memory manager
-- `prompts/` - Prompt schemas and templates
-- `reports/` - History manager and report generator
-- `ui/` - Minimal UI panels used by local tooling
-- `data/` - Example data (history, user preferences)
+A brief look at the important files:
 
-## Quickstart (Run locally)
+- `app.py` – Main Streamlit application and entry point.
+- `config.py` – Stores application configuration and settings.
+- `llm.py` – Handles LLM-related integrations.
+- `core/crew.py` – Coordinates the multi-agent workflow.
+- `core/agents.py` – Contains the agent creation logic.
+- `core/tasks.py` – Defines the tasks assigned to the agents.
+- `context_engine/` – Manages prompt context and the information passed between workflow stages.
+- `models/` – Contains the data models used by the application.
+- `prompts/` – Stores the prompt templates and instructions used by the agents.
+- `reports/` – Handles analysis history and report generation.
+- `ui/` – Contains the Streamlit interface components.
+- `memory/` – Handles local memory-related functionality.
+- `data/` – Stores application data and preferences.
 
-Prerequisites:
-- Python 3.10+ recommended
+## Running the Project Locally
+
+### Prerequisites
+
+- Python 3.10 or later
 - Git
+- API credentials for the configured LLM provider
 
-Steps:
+### 1. Clone the repository
 
-1. Clone the repo (or use the provided repo):
-   git clone https://github.com/sree1603/Prompt_AI_studio.git
+```bash
+git clone https://github.com/sree1603/Prompt_AI_studio.git
+cd Prompt_AI_studio
+```
 
-2. Create and activate a virtual environment:
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1    # PowerShell
-   .\.venv\Scripts\activate.bat    # cmd.exe
+### 2. Create a virtual environment
 
-3. Install dependencies:
-   pip install -r requirements.txt
+```bash
+python -m venv .venv
+```
 
-4. Run the app (example):
-   python app.py
+Activate it:
 
-Note: Some components require API keys or LLM credentials; configure those in environment variables or `config.py` as appropriate.
+**Windows (PowerShell):**
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-## Configuration
+**Linux / macOS:**
+```bash
+source .venv/bin/activate
+```
 
-- `config.py` contains key configuration values. For secrets or API keys, prefer environment variables (e.g., `OPENAI_API_KEY`, `AZURE_API_KEY`).
+### 3. Install dependencies
 
-## Development
+```bash
+pip install -r requirements.txt
+```
 
-- Branching: Create feature branches `feature/<name>` or `bugfix/<name>`.
-- Commit messages: Use clear, concise messages. Push branches to remote and open PRs for review.
-- Tests: Add tests under `tests/` (not present yet). Use pytest when adding test coverage.
+### 4. Configure API credentials
 
-## How components work (brief)
+Configure the API credentials required by your selected LLM provider. Keep API keys in environment variables or a local `.env` file rather than committing them to GitHub.
 
-- CrewOrchestrator (core/crew.py)
-  - Builds an ExecutionContext from user input
-  - Runs classifier, risk analyzer, analyzer, optimizer, validator, reporter
-  - Saves history and generates a final report
+### 5. Start the application
 
-- Agent & Task Factories
-  - Factories decouple implementation of agents and tasks so different LLMs or strategies can be plugged in easily.
+```bash
+streamlit run app.py
+```
 
-## Adding collaborators
+Streamlit will provide a local URL where you can access the application in your browser.
 
-1. On GitHub go to: `Settings` → `Collaborators and teams` → `Add people`
-2. Enter GitHub username and grant role (Read / Write / Admin)
+## What I Learned
 
-## Contributing
+Working on this project gave me practical experience with:
 
-- Fork the repo or ask to be added as a collaborator.
-- Open issues for bugs or feature requests.
-- Send pull requests from feature branches; include tests where possible.
+- Designing a multi-agent workflow using CrewAI.
+- Breaking a larger AI task into smaller, specialized tasks.
+- Creating agents and defining the tasks they are responsible for.
+- Managing shared context and passing intermediate results between agents.
+- Integrating LLM providers into a Python application.
+- Handling structured outputs from LLM-based tasks.
+- Building an interactive interface using Streamlit.
 
-## License
+## Future Improvements
 
-This project does not include a license file in the repository by default. To make it open source, add a LICENSE (for example, MIT) at the repository root.
+Some areas I would like to explore further include improving the validation process, supporting additional LLM providers, and making the workflow more flexible for different types of prompts.
 
-## Contact
+## Repository
 
-Owner: SriVarshita Sunkara (GitHub)
-
----
-
-If you want, I can expand any section (installation, architecture diagrams, example prompts, or CI config).
+**GitHub:** https://github.com/sree1603/Prompt_AI_studio
