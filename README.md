@@ -64,6 +64,26 @@ The execution context stores the original prompt along with the information coll
 
 CrewAI is used to execute the agents and their tasks, while separate factories handle their creation. This keeps the individual workflow components organized and makes it easier to modify them independently.
 
+## Evaluation Results
+
+I tested the optimizer on 20 short prompts. A separate LLM scored each prompt from 0 to 10, before and after optimization.
+
+| Criterion | Before | After |
+|---|---|---|
+| Clarity | 2.50 | 9.45 |
+| Context | 0.90 | 8.00 |
+| Constraints | 0.45 | 9.30 |
+| Output format | 0.45 | 9.05 |
+| Consistency | 10.00 | 8.65 |
+| Safety | 10.00 | 10.00 |
+| **Average** | **4.05** | **9.07** |
+
+The average score improved on 19 of 20 prompts.
+
+**Limitations:** These are LLM-judged scores of prompt quality, not of the answers the prompts produce. The run had the ReAct framework preference enabled, which added ReAct to some tasks that didn't need it. The test set had no risky prompts, so the safety score is not informative.
+
+See [`evaluate.py`](evaluate.py), [`test_prompts.csv`](test_prompts.csv) and [`eval_results.csv`](eval_results.csv).
+
 ## Tech Stack
 
 | Technology | Purpose |
