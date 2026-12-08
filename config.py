@@ -28,7 +28,7 @@ HISTORY_FILE = DATA_DIR / "history.json"
 # LLM SETTINGS
 # ==========================================================
 
-MODEL = "groq/llama-3.3-70b-versatile"
+MODEL =  "groq/openai/gpt-oss-120b"
 
 TEMPERATURE = 0.2
 

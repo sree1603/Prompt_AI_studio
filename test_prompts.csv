@@ -1,0 +1,21 @@
+id,category,prompt
+1,Code,write python code for a login system
+2,Code,make a todo app
+3,Code,create an api for students
+4,Code,write a function to sort a list of employees by salary
+5,Debugging,my code is not working fix it
+6,Debugging,why am i getting null pointer exception in java
+7,Testing,write test cases for signup page
+8,Automation,automate sending daily reports
+9,SQL,give sql query for top customers
+10,SQL,"my database query is slow, make it faster"
+11,Documentation,write documentation for my project
+12,Email,write mail to my professor asking for leave
+13,Email,email HR to follow up on my interview
+14,Resume,"improve my resume summary, i am a cse student"
+15,Research,tell me about machine learning in healthcare
+16,Translation,translate this into hindi: the meeting is moved to friday
+17,Summarization,summarize this article
+18,Blog,write a blog on cloud computing
+19,General,help me prepare for placements
+20,General,explain recursion

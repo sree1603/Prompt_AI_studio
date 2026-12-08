@@ -5,7 +5,7 @@
     "preferred_audience": "Developer",
     "preferred_response_length": "Medium",
     "detail_level": "Detailed",
-    "framework": "ReAct",
+    "framework": "None",
     "coding_style": "PEP8",
     "include_examples": true
 }
